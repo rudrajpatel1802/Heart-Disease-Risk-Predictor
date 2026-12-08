@@ -1,75 +1,110 @@
 # ❤️ Heart Disease Risk Predictor
 
-## 📌 Overview
+A machine learning-based web application that predicts the presence of heart disease based on patient health parameters. Built using Python, Scikit-learn, and Streamlit.
 
-Heart Disease Risk Predictor is a machine learning-based web application that analyzes patient health data and predicts the probability of heart disease.
+## 📌 Project Overview
 
-The system uses a trained model along with proper preprocessing techniques such as encoding, scaling, and feature alignment to ensure accurate predictions.
+The Heart Disease Risk Predictor uses a trained Random Forest Classification model to analyze medical attributes and generate a prediction.
 
----
+Users can enter patient information through an interactive Streamlit interface and receive a positive or negative prediction along with the model's probability output.
 
-## 🚀 Features
+## ✨ Features
 
-* 🧠 Machine Learning-based risk prediction
-* 📊 Probability score for heart disease
-* ⚠ Risk classification (Low Risk / High Risk)
-* 🧮 Data preprocessing (encoding, scaling, alignment)
-* 🎯 User-friendly input interface
-* 🎨 Clean and interactive UI using Streamlit
+- Interactive Streamlit web application
+- Prediction using a Random Forest Classifier
+- 13 patient health-related input features
+- Data preprocessing and categorical encoding
+- Feature scaling using StandardScaler
+- Model probability output
+- Clear prediction results and medical disclaimer
 
----
+## 🛠️ Technologies Used
 
-## 🧠 Technologies Used
+- Python
+- Pandas
+- Scikit-learn
+- Streamlit
+- Pickle
 
-* Python
-* Streamlit
-* Pandas
-* NumPy
-* Scikit-learn
-* Pickle
+## 🧠 Machine Learning Workflow
 
----
+1. Load and inspect the heart disease dataset.
+2. Remove records with invalid `ca` values.
+3. Apply one-hot encoding to categorical features.
+4. Split the data into training and testing sets.
+5. Scale features using StandardScaler.
+6. Balance the training data using minority-class upsampling.
+7. Train a Random Forest Classifier.
+8. Evaluate the model using classification metrics.
+9. Save the trained model, scaler, and feature names using Pickle.
 
-## ⚙ How It Works
+## 📊 Model Evaluation
 
-1. User inputs patient health data (age, cholesterol, blood pressure, etc.)
-2. Data is preprocessed using:
+The model was evaluated using a separate test dataset.
 
-   * One-hot encoding
-   * Feature alignment
-   * Scaling
-3. The trained ML model predicts heart disease probability
-4. Output includes:
+| Metric | Result |
+|---|---:|
+| Accuracy | 98.60% |
+| Test Samples | 500 |
+| Correct Predictions | 493 |
+| Incorrect Predictions | 7 |
 
-   * Risk percentage
-   * Risk level (Low / High)
-   * Guidance message
+**Confusion Matrix:**
 
----
+| | Predicted Negative | Predicted Positive |
+|---|---:|---:|
+| Actual Negative | 210 | 0 |
+| Actual Positive | 7 | 283 |
 
-## 📂 Project Files
+*Results are from one train-test split and do not establish clinical performance.*
 
-* `app.py` → Main application
-* `model.pkl` → Trained ML model with scaler & features
+## 🚀 Installation and Setup
 
----
+### 1. Clone the Repository
 
-## ▶️ How to Run
-
-```bash id="hr1"
-pip install streamlit pandas numpy scikit-learn
-streamlit run app.py
+```bash
+git clone https://github.com/rudrajpatel1802/Heart-Disease-Risk-Predictor.git
 ```
 
----
+### 2. Navigate to the Project Folder
 
-## ⚠ Disclaimer
+```bash
+cd Heart-Disease-Risk-Predictor
+```
 
-This project is for educational purposes only and is not a substitute for professional medical advice.
+### 3. Install Dependencies
 
----
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+The application will open in your browser.
+
+## 📁 Project Structure
+
+```text
+Heart-Disease-Risk-Predictor/
+│
+├── app.py
+├── train_model.py
+├── model.pkl
+├── heart.csv
+├── requirements.txt
+└── README.md
+```
+
+## ⚠️ Disclaimer
+
+This project is developed for educational and machine learning demonstration purposes only. It is not a medical diagnostic tool. Predictions should not be used for medical decisions or as a substitute for professional medical advice.
 
 ## 👨‍💻 Author
 
-Rudra Patel
-AIML Engineering Student
+**Rudra Patel**
+
+- GitHub: [rudrajpatel1802](https://github.com/rudrajpatel1802)
